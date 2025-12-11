@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Biblioteca</title>
+    <link rel="stylesheet" href="style.css" />
+
+    <link
+      href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+  </head>
+
+  <body>
+    <div class="container">
+      <video
+        class="back-vid"
+        autoplay
+        loop
+        muted
+        plays-inline
+        src="video/galaxy.mp4"
+      ></video>
+      <div class="cover"></div>
+
+      <!-- =============== HEADER =============== -->
+      <header data-aos="fade-down" data-aos-duration="2000">
+        <div class="left">
+          <img src="img/egteck.png" alt="icon" />
+          <h2><span style="color: #72a1dea2">BIBLIOTECA
+        </div>
+
+        <ul>
+          <li><a href="#home">home</a></li>
+          <li><a href="#destaque">Destaque</a></li>
+          <li><a href="#livros">Livros</a></li>
+          <li><a href="#equipamentos">Equipamentos</a></li>
+          <li><a href="#depoimento">depoimentos</a></li>
+          <li><a href="#cadastro-lista">cadastroItem</a></li>
+          <li><a href="#cadastroUsuario">cadastroUsu</a></li>
+          <li><a href="#agradecimento">agradecimento</a></li>
+        </ul>
+
+        <div class="box-icons">
+          <p><i class="bx bxl-youtube"></i></p>
+          <p><i class="bx bxl-linkedin-square"></i></p>
+          <p><i class="bx bxl-facebook"></i></p>
+          <p><i class="bx bxl-instagram"></i></p>
+          
+        </div>
+      </header>
+
+      <div class="blackhole-box">
+        <video
+          autoplay
+          loop
+          muted
+          plays-inline
+          src="video/blackhole.mp4"
+        ></video>
+      </div>
+
+      <!-- ===================== HOME ===================== -->
+      <section id="home" class="home">
+        <div class="home-info" data-aos="fade-right" data-aos-duration="1000">
+          <div class="title">
+            <i class="bx bxl-sketch"></i> Suporte ao Aluno
+          </div>
+
+          <h1 data-aos="fade-right" data-aos-duration="3000">
+            BIBLIOTECA <span class="gradient">MACHADO DE ASSIS</span>
+          </h1>
+
+          <p>
+            Empréstimo de livros e equipamentos
+            <span class="gradient">
+              Prepare-se para uma viagem emocionante através da leitura.</span
+            >
+          </p>
+
+          <button><i class="bx bx-send">Pesquisa</i></button>
+        </div>
+
+        <img
+          data-aos="zoom-in"
+          data-aos-duration="2000"
+          class="astronaut"
+          src="img/astronaut.png"
+          alt="info-image"
+        />
+      </section>
+      <!-- ===================== DESTAQUE ===================== -->
+      <section id="destaque" class="destaque-container">
+        <div class="destaque-text">
+          <h1><span class="gradient">O que há além do horizonte?</span></h1>
+          <p>
+            "Um punhado de areia contém cerca de 10.000 grãos, mais do que o
+            número de estrelas que podemos ver a olho nu em uma noite clara.
+            <span class="gradient"
+              >Mas o número de estrelas que podemos ver é apenas uma fração
+              ínfima do número de estrelas que existem.</span
+            >
+            O que vemos à noite é uma pequena amostra das estrelas mais
+            próximas.
+            <span class="gradient"
+              >Enquanto isso, o Cosmos é rico além da imaginação: o número total
+              de estrelas no universo é maior do que todos os grãos de areia em
+              todas as praias do planeta Terra."</span
+            >
+          </p>
+          <p><strong>Cosmos.</strong></p>
+          <p><span class="gradient"> Carl Sagan.</span></p>
+          <button class="btn-destaque">Ver agora</button>
+        </div>
+
+        <div class="destaque-img">
+          <img src="img/livro9.jpg" alt="Cosmos Carl Sagan" />
+        </div>
+      </section>
+      <!-- ===================== lIVROS ===================== -->
+      <section id="livros">
+        <div class="carousel-wrapper">
+          <button class="prev">❮</button>
+
+          <div class="carousel3d">
+            <img
+              src="img/livro1.jpg"
+              style="transform: rotateY(0deg) translateZ(350px)"
+            />
+            <img
+              src="img/livro2.jpg"
+              style="transform: rotateY(60deg) translateZ(350px)"
+            />
+            <img
+              src="img/livro3.jpg"
+              style="transform: rotateY(120deg) translateZ(350px)"
+            />
+            <img
+              src="img/livro4.jpg"
+              style="transform: rotateY(180deg) translateZ(350px)"
+            />
+            <img
+              src="img/livro5.jpg"
+              style="transform: rotateY(240deg) translateZ(350px)"
+            />
+            <img
+              src="img/livro6.jpg"
+              style="transform: rotateY(300deg) translateZ(350px)"
+            />
+          </div>
+
+          <button class="next">❯</button>
+        </div>
+      </section>
+
+      <!-- ===================== CARROSSEL DE EQUIPAMENTOS ===================== -->
+      <section id="equipamentos" class="equipamentos-carrossel">
+        <h2 class="titulo-equip"> <span class="gradient">Equipamentos</span></h2>
+
+        <div class="carousel-wrapper">
+          <button class="btn-nav left">&#10094;</button>
+
+          <div class="carrossel-track">
+            <div class="equip-card">
+              <img src="img/tablet.jpg" alt="" />
+              <h3>Tablet</h3>
+              <p>Tablet Android de 10 polegadas...</p>
+            </div>
+
+            <div class="equip-card">
+              <img src="img/lazer.jpg" alt="" />
+              <h3>Monitor</h3>
+              <p>Monitor Full HD de 24 polegadas...</p>
+            </div>
+
+            <div class="equip-card">
+              <img src="img/mental.jpg" alt="" />
+              <h3>Notebook</h3>
+              <p>Notebook com 8GB RAM e SSD...</p>
+            </div>
+
+            <div class="equip-card">
+              <img src="img/tablet.jpg" alt="" />
+              <h3>Tablet 2</h3>
+              <p>Outro modelo para teste...</p>
+            </div>
+
+            <div class="equip-card">
+              <img src="img/lazer.jpg" alt="" />
+              <h3>Câmera</h3>
+              <p>Câmera Full HD portátil...</p>
+            </div>
+            <div class="equip-card">
+              <img src="img/lazer.jpg" alt="" />
+              <h3>Câmera</h3>
+              <p>Câmera Full HD portátil...</p>
+            </div>
+            
+            </div>
+
+            </div>
+
+
+          </div>
+
+          <button class="btn-nav right">&#10095;</button>
+        </div>
+      </section>
+
+      <!-- ===================== DEPOIMENTOS ===================== -->
+      <section id="depoimento" class="depoimento">
+        <article class="card">
+          <img src="img/user-1.jpg" alt="Carlos" />
+          <h3>Carlos</h3>
+          <p><span class="gradient">A Machado de Assis não é apenas um lugar para estudar...</span></p>
+          <div class="stars">★★★★★</div>
+        </article>
+
+        <article class="card">
+          <img src="img/user-2.jpg" alt="Pedro" />
+          <h3>Pedro</h3>
+          <p> <span class="gradient">A Machado de Assis não é apenas um lugar para estudar...</span></p>
+          <div class="stars">★★★★★</div>
+        </article>
+        <article class="card">
+          <img src="img/user-3.jpg" alt="Carlos" />
+          <h3>Carlos</h3>
+          <p><span class="gradient">A Machado de Assis não é apenas um lugar para estudar...</span></p>
+          <div class="stars">★★★★★</div>
+        </article>
+
+        <article class="card">
+          <img src="img/usuario1.jpg" alt="Pedro" />
+          <h3>Pedro</h3>
+          <p><span class="gradient">A Machado de Assis não é apenas um lugar para estudar...</span></p>
+          <div class="stars">★★★★★</div>
+        </article>
+      </section>
+
+      <!-- ===================== CADASTRAR & LISTAR  LIVROS EQUPAMENTO===================== -->
+
+      <section id="cadastro-lista" class="cadastro-lista">
+        <!-- ===================== CADASTRAR ITENS (ESQUERDA) ===================== -->
+        <div class="form-section">
+          <h2> Cadastrar Itens</h2>
+
+          <!-- Seleção do tipo -->
+          <div class="tipo-escolha">
+            <label
+              ><input type="radio" name="tipoItem" value="livro" checked />
+              Livro</label
+            >
+            <label
+              ><input type="radio" name="tipoItem" value="equipamento" />
+              Equipamento</label
+            >
+          </div>
+
+          <!-- FORM LIVRO -->
+          <form id="formLivro" class="form-box">
+            <h3>Cadastrar Livro</h3>
+
+            <input type="text" id="livroTitulo" placeholder="Título" required />
+            <input type="text" id="livroAutor" placeholder="Autor" required />
+            <input type="number" id="livroAno" placeholder="Ano" required />
+            <input type="text" id="livroGenero" placeholder="Gênero" required />
+
+            <label class="file-label"
+              >Imagem:
+              <input type="file" id="livroImagem" accept="image/*" />
+            </label>
+
+            <button type="submit">Cadastrar Livro</button>
+          </form>
+
+          <!-- FORM EQUIPAMENTO -->
+          <form id="formEquip" class="form-box" style="display: none">
+            <h3>Cadastrar Equipamento</h3>
+
+            <input type="text" id="equipNome" placeholder="Nome" required />
+            <input type="text" id="equipMarca" placeholder="Marca" required />
+            <input type="text" id="equipModelo" placeholder="Modelo" required />
+
+            <label class="file-label"
+              >Imagem:
+              <input type="file" id="equipImagem" accept="image/*" />
+            </label>
+
+            <button type="submit">Cadastrar Equipamento</button>
+          </form>
+        </div>
+
+        <!-- ===================== LISTA DE ITENS (DIREITA) ===================== -->
+        <section class="lista-itens">
+          <h2> Itens Cadastrados</h2>
+          <div id="listaContainer" class="lista-container"></div>
+        </section>
+      </section>
+
+      <!-- ============= CADASTRAR USUÁRIO + LISTA LADO A LADO ============= -->
+      <section id="cadastroUsuario" class="cadastro-lista">
+        <!-- ===== CADASTRAR USUÁRIO ===== -->
+        <div class="form-section">
+          <h2> Cadastrar Usuario</h2>
+
+          <form id="formUsuario" class="form-box">
+            <input
+              type="text"
+              id="userNome"
+              placeholder="Nome completo"
+              required
+            />
+            <input type="email" id="userEmail" placeholder="E-mail" required />
+            <input
+              type="text"
+              id="userCargo"
+              placeholder="Cargo / Função"
+              required
+            />
+
+            <label class="file-label">
+              Foto do usuário:
+              <input type="file" id="userImagem" accept="image/*" />
+            </label>
+
+            <button type="submit">Cadastrar Usuário</button>
+          </form>
+        </div>
+
+        <!-- ===== LISTA DE USUÁRIOS ===== -->
+        <section class="lista-itens">
+          <h2> <span>Usuários Cadastrados</span></h2>
+          <div id="listaUsuarios" class="lista-container"></div>
+        </section>
+      </section>
+
+      <!-- ============ motivação ================= -->
+  <section id="agradecimento" class="creditos-section">
+  <div class="creditos-container">
+   
+
+    <div class="creditos-roll">
+      <p>Desenvolvido por:</p>
+      <h3>Amanda Savoy</h3>
+      <h3>Camilly Vitória</h3>
+      <h3>Egmar Afonso</h3>
+
+      <br><br>
+
+      <h2> <span class="gradient">Agradecimentos especiais aos professores:</span></h2>
+      <h3>Prof. Eduardo Nascimento</h3>
+      <h3>Prof. Fabiana Commandini</h3>
+      <h3>Prof. Wesley Pecoraro</h3>
+      <br><br>
+      <h2> <span class="gradient">Obrigado por fazer parte dessa jornada!</span></h2>
+    </div>
+  </div>
+</section>
+
+
+
+
+
+    </div>
+
+    <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+    <script>
+      AOS.init();
+    </script>
+    <script src="main.js"></script>
+  </body>
+</html>
