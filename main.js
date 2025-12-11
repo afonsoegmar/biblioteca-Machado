@@ -1,57 +1,71 @@
 /* ===================== CARROSSEL LIVROS 3D ===================== */
+
+// ângulo inicial do carrossel 3D
 let angle = 0;
+
+// seleciona o elemento que contém as imagens em círculo
 const carousel = document.querySelector(".carousel3d");
+
+// botões de navegação do carrossel 3D
 const nextBtn = document.querySelector(".next");
 const prevBtn = document.querySelector(".prev");
 
+// quando clicar no botão "next", gira o carrossel 60 graus para a direita
 nextBtn.addEventListener("click", () => {
   angle += 60; // gira para o próximo
   carousel.style.transform = `translateZ(-350px) rotateY(${angle}deg)`;
 });
 
+// quando clicar no botão "prev", gira -60 graus (volta)
 prevBtn.addEventListener("click", () => {
   angle -= 60; // gira para o anterior
   carousel.style.transform = `translateZ(-350px) rotateY(${angle}deg)`;
 });
 
-/* Automático */
+// animação automática do carrossel
 setInterval(() => {
-  angle += 60;
+  angle += 60; // gira sozinho
   carousel.style.transform = `translateZ(-350px) rotateY(${angle}deg)`;
-}, 4000);
+}, 4000); // a cada 4 segundos
 
 /* ===================== CARROSSEL EQUIPAMENTO ===================== */
-// =========================
-//   CARROSSEL — NOVA VERSÃO
-// =========================
+/* =========================
+      CARROSSEL — NOVA VERSÃO
+   ========================= */
 
+// trilho onde ficam todos os cards
 const track = document.querySelector(".carrossel-track");
+
+// transforma os elementos filhos da track em array
 const cards = Array.from(track.children);
+
+// botões esquerda e direita
 const btnLeft = document.querySelector(".btn-nav.left");
 const btnRight = document.querySelector(".btn-nav.right");
 
-let index = 0;
-let autoplayInterval = null;
+let index = 0; // posição atual do carrossel
+let autoplayInterval = null; // controle do autoplay
 
-// Duplicar cards para permitir infinito real
+// duplica todos os cards para permitir looping infinito real
 cards.forEach((card) => {
-  const clone = card.cloneNode(true);
-  track.appendChild(clone);
+  const clone = card.cloneNode(true); // copia o card
+  track.appendChild(clone); // adiciona ao final
 });
 
-// Largura de cada card
-const cardWidth = cards[0].offsetWidth + 30; // +gap
+// calcula largura de cada card (incluindo gap)
+const cardWidth = cards[0].offsetWidth + 30;
 
-// Movimentar carrossel
+// função que move o carrossel automaticamente
 function moveCarousel() {
-  index++;
+  index++; // avança índice
   track.style.transition = "transform 0.50s ease";
   track.style.transform = `translateX(-${index * cardWidth}px)`;
 
-  // Reiniciar posição quando chegar no final
+  // quando chega no fim do carrossel duplicado...
   setTimeout(() => {
     const totalCards = track.children.length;
 
+    // volta para o início sem animação (efeito looping)
     if (index >= totalCards - 3) {
       index = 0;
       track.style.transition = "none";
@@ -60,44 +74,51 @@ function moveCarousel() {
   }, 520);
 }
 
-// Botão direita
+// botão direita → move o carrossel
 btnRight.addEventListener("click", moveCarousel);
 
-// Botão esquerda
+// botão esquerda → volta um card se não estivermos no início
 btnLeft.addEventListener("click", () => {
-  if (index === 0) return;
+  if (index === 0) return; // evita índices negativos
 
   index--;
   track.style.transition = "transform 0.50s ease";
   track.style.transform = `translateX(-${index * cardWidth}px)`;
 });
 
-// Autoplay
+// inicia autoplay chamando moveCarousel repetidamente
 function startAutoplay() {
   autoplayInterval = setInterval(moveCarousel, 2500);
 }
 
+// pausa autoplay
 function stopAutoplay() {
   clearInterval(autoplayInterval);
 }
 
-// Pausar ao passar mouse
+// pausa ao passar mouse no carrossel
 document
   .querySelector(".carousel-wrapper")
   .addEventListener("mouseenter", stopAutoplay);
+
+// volta autoplay quando tira o mouse
 document
   .querySelector(".carousel-wrapper")
   .addEventListener("mouseleave", startAutoplay);
 
-// Iniciar
+// inicia autoplay quando a página carrega
 startAutoplay();
 
 /* ===================== CADASTRO DE LIVROS E EQUIPAMENTOS ===================== */
-// Trocar formulário conforme seleção
+
+// pega todos os radio buttons que escolhem o tipo de item
 const tipoRadios = document.querySelectorAll("input[name='tipoItem']");
+
+// formulários individuais
 const formLivro = document.getElementById("formLivro");
 const formEquip = document.getElementById("formEquip");
 
+// troca de formulário conforme o tipo selecionado
 tipoRadios.forEach((radio) => {
   radio.addEventListener("change", () => {
     if (radio.value === "livro") {
@@ -110,13 +131,15 @@ tipoRadios.forEach((radio) => {
   });
 });
 
-// Carregar itens do LocalStorage
+// carrega itens salvos no LocalStorage
 let itens = JSON.parse(localStorage.getItem("itensCadastrados")) || [];
 
+// salva os itens atualizados no LocalStorage
 function salvarItens() {
   localStorage.setItem("itensCadastrados", JSON.stringify(itens));
 }
 
+// cria visualmente a lista de itens cadastrados
 function listarItens() {
   const container = document.getElementById("listaContainer");
   container.innerHTML = "";
@@ -136,13 +159,14 @@ function listarItens() {
   });
 }
 
+// exclui item através do índice
 function excluirItem(index) {
-  itens.splice(index, 1);
+  itens.splice(index, 1); // remove do array
   salvarItens();
   listarItens();
 }
 
-// Função para ler imagem e converter Base64
+// converte arquivo de imagem para Base64
 function lerImagem(inputFile, callback) {
   if (!inputFile.files.length) return callback("");
 
@@ -151,7 +175,7 @@ function lerImagem(inputFile, callback) {
   reader.readAsDataURL(inputFile.files[0]);
 }
 
-// -------- CADASTRAR LIVRO --------
+// ----------- CADASTRAR LIVRO ---------------
 formLivro.addEventListener("submit", (e) => {
   e.preventDefault();
 
@@ -167,12 +191,11 @@ formLivro.addEventListener("submit", (e) => {
 
     salvarItens();
     listarItens();
-
     formLivro.reset();
   });
 });
 
-// -------- CADASTRAR EQUIPAMENTO --------
+// ----------- CADASTRAR EQUIPAMENTO ----------
 formEquip.addEventListener("submit", (e) => {
   e.preventDefault();
 
@@ -187,24 +210,24 @@ formEquip.addEventListener("submit", (e) => {
 
     salvarItens();
     listarItens();
-
     formEquip.reset();
   });
 });
 
-// Inicializar
+// inicia a listagem na primeira abertura da página
 listarItens();
 
-// -------- CADASTRAR USUARIO --------
-// ========== LOCALSTORAGE ==========
+/* ===================== CADASTRAR USUARIO ===================== */
+
+// carrega usuarios do LocalStorage
 let usuarios = JSON.parse(localStorage.getItem("usuarios")) || [];
 
-//Salvar no localStorage
+// salva no LocalStorage
 function salvarUsuarios() {
   localStorage.setItem("usuarios", JSON.stringify(usuarios));
 }
 
-//========== UPLOAD PARA BASE64 ==========
+// converte arquivo para Base64 (Promessa)
 function arquivoParaBase64(arquivo) {
   return new Promise((resolve) => {
     const leitor = new FileReader();
@@ -213,7 +236,7 @@ function arquivoParaBase64(arquivo) {
   });
 }
 
-//========== EXIBIR LISTA ==========
+// exibe a lista de usuários cadastrados
 function atualizarLista() {
   const lista = document.getElementById("listaUsuarios");
   lista.innerHTML = "";
@@ -234,13 +257,14 @@ function atualizarLista() {
   });
 }
 
+// exclui usuário pelo índice
 function excluirUsuario(i) {
   usuarios.splice(i, 1);
   salvarUsuarios();
   atualizarLista();
 }
 
-//========== FORM CADASTRAR ==========
+// evento de envio do formulário de cadastro de usuário
 document.getElementById("formUsuario").addEventListener("submit", async (e) => {
   e.preventDefault();
 
@@ -249,7 +273,7 @@ document.getElementById("formUsuario").addEventListener("submit", async (e) => {
   const cargo = document.getElementById("userCargo").value;
   const file = document.getElementById("userImagem").files[0];
 
-  let foto = "img/default-user.png"; // caso sem imagem
+  let foto = "img/default-user.png";
 
   if (file) {
     foto = await arquivoParaBase64(file);
@@ -263,20 +287,5 @@ document.getElementById("formUsuario").addEventListener("submit", async (e) => {
   e.target.reset();
 });
 
-Inicializa;
+// inicia exibição dos usuários cadastrados
 atualizarLista();
-
-// ====== RECUPERAR DADOS ======
-// === MOSTRAR ITENS CADASTRADOS NO RELATÓRIO ===
-
-// =========================
-// BOTÕES DO RELATÓRIO
-// =========================
-
-// === MOSTRAR ITENS CADASTRADOS NO RELATÓRIO ===
-// =========================
-// BOTÕES DO RELATÓRIO
-// =========================
-
-// Onde aparece o relatório
-/* ========================= RELATÓRIO — LISTAR DADOS ========================= */

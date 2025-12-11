@@ -4,34 +4,62 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Biblioteca</title>
+
+    <!-- Link para o CSS principal do projeto -->
     <link rel="stylesheet" href="style.css" />
 
+    <!-- Boxicons: biblioteca de ícones usados no header/footer -->
     <link
       href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css"
       rel="stylesheet"
     />
+    <!-- AOS (Animate On Scroll) para animações de entrada ao rolar a página -->
     <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
   </head>
 
   <body>
     <div class="container">
+      <!--
+        Vídeo de fundo "galaxy".
+        Observação: o atributo correto é `playsinline` (sem hífen).
+        Se o autoplay não funcionar em alguns navegadores, verifique se o arquivo
+        está em "video/galaxy.mp4" e se o atributo `muted` está presente (já está).
+      -->
       <video
         class="back-vid"
         autoplay
         loop
         muted
-        plays-inline
+        playsinline
         src="video/galaxy.mp4"
       ></video>
+
+      <!--
+        Camada de overlay (cover) para escurecer / colorir o vídeo de fundo.
+        Geralmente usada para melhorar contraste do texto.
+      -->
       <div class="cover"></div>
 
       <!-- =============== HEADER =============== -->
       <header data-aos="fade-down" data-aos-duration="2000">
         <div class="left">
+          <!-- Logo / ícone do projeto -->
           <img src="img/egteck.png" alt="icon" />
+          <!--
+            ATENÇÃO: a tag <h2> abaixo está malformada — falta fechar a tag.
+            Linha original:
+              <h2><span style="color: #72a1dea2">BIBLIOTECA
+            Sugestão de correção:
+              <h2><span style="color: #72a1dea2">BIBLIOTECA</span></h2>
+          -->
           <h2><span style="color: #72a1dea2">BIBLIOTECA
         </div>
 
+        <!--
+          Menu de navegação: utiliza âncoras para rolar para cada seção da página.
+          Como o header é fixo, convém usar um offset (scroll-padding-top no CSS)
+          ou um comportamento de scroll com espaçamento para não sobrepor o conteúdo.
+        -->
         <ul>
           <li><a href="#home">home</a></li>
           <li><a href="#destaque">Destaque</a></li>
@@ -43,15 +71,24 @@
           <li><a href="#agradecimento">agradecimento</a></li>
         </ul>
 
+        <!--
+          Ícones sociais/links.
+          Note que você usou elementos <p> ao redor do <i> dos ícones — está ok,
+          mas sem links (a) eles não navegam. Você já comentou que não quer links.
+        -->
         <div class="box-icons">
           <p><i class="bx bxl-youtube"></i></p>
           <p><i class="bx bxl-linkedin-square"></i></p>
           <p><i class="bx bxl-facebook"></i></p>
           <p><i class="bx bxl-instagram"></i></p>
-          
         </div>
       </header>
 
+      <!--
+        Blackhole-box: outro vídeo/efeito na página.
+        Observação: de novo, trocar plays-inline por playsinline.
+        Também verifique o z-index no CSS para não cobrir conteúdo importante.
+      -->
       <div class="blackhole-box">
         <video
           autoplay
@@ -64,15 +101,21 @@
 
       <!-- ===================== HOME ===================== -->
       <section id="home" class="home">
+        <!--
+          home-info: bloco de texto principal.
+          data-aos define animação de entrada (AOS library).
+        -->
         <div class="home-info" data-aos="fade-right" data-aos-duration="1000">
           <div class="title">
             <i class="bx bxl-sketch"></i> Suporte ao Aluno
           </div>
 
+          <!-- H1 com destaque em gradiente -->
           <h1 data-aos="fade-right" data-aos-duration="3000">
             BIBLIOTECA <span class="gradient">MACHADO DE ASSIS</span>
           </h1>
 
+          <!-- Texto de apoio -->
           <p>
             Empréstimo de livros e equipamentos
             <span class="gradient">
@@ -80,9 +123,11 @@
             >
           </p>
 
+          <!-- Botão de ação (aqui é somente visual; sem funcionalidade JS) -->
           <button><i class="bx bx-send">Pesquisa</i></button>
         </div>
 
+        <!-- Imagem decorativa à direita (astronauta) -->
         <img
           data-aos="zoom-in"
           data-aos-duration="2000"
@@ -91,10 +136,14 @@
           alt="info-image"
         />
       </section>
+
       <!-- ===================== DESTAQUE ===================== -->
       <section id="destaque" class="destaque-container">
         <div class="destaque-text">
+          <!-- Título com gradiente -->
           <h1><span class="gradient">O que há além do horizonte?</span></h1>
+
+          <!-- Texto longo com partes em destaque (gradient) -->
           <p>
             "Um punhado de areia contém cerca de 10.000 grãos, mais do que o
             número de estrelas que podemos ver a olho nu em uma noite clara.
@@ -110,21 +159,31 @@
               todas as praias do planeta Terra."</span
             >
           </p>
+
           <p><strong>Cosmos.</strong></p>
           <p><span class="gradient"> Carl Sagan.</span></p>
+
           <button class="btn-destaque">Ver agora</button>
         </div>
 
         <div class="destaque-img">
+          <!-- Capa do livro em destaque -->
           <img src="img/livro9.jpg" alt="Cosmos Carl Sagan" />
         </div>
       </section>
-      <!-- ===================== lIVROS ===================== -->
+
+      <!-- ===================== lIVROS (Carrossel 3D) ===================== -->
       <section id="livros">
+        <!--
+          carousel-wrapper: contêiner do carrossel 3D.
+          Os <img> dentro de .carousel3d são posicionados em círculo via CSS inline
+          (transform: rotateY(...) translateZ(...))
+        -->
         <div class="carousel-wrapper">
           <button class="prev">❮</button>
 
           <div class="carousel3d">
+            <!-- Cada imagem ocupa um "lado" do cilindro 3D -->
             <img
               src="img/livro1.jpg"
               style="transform: rotateY(0deg) translateZ(350px)"
@@ -159,6 +218,11 @@
       <section id="equipamentos" class="equipamentos-carrossel">
         <h2 class="titulo-equip"> <span class="gradient">Equipamentos</span></h2>
 
+        <!--
+          Estrutura do carrossel lateral. 
+          Observação: há um excesso/algum fechamento de tags no final desta seção no seu código original
+          (vários </div> seguidos). Fique atento — HTML mal fechado causa problemas no DOM/JS.
+        -->
         <div class="carousel-wrapper">
           <button class="btn-nav left">&#10094;</button>
 
@@ -197,7 +261,12 @@
               <h3>Câmera</h3>
               <p>Câmera Full HD portátil...</p>
             </div>
-            
+
+            <!--
+              FIM .carrossel-track
+              Verifique se o encerramento abaixo corresponde ao número de aberturas
+              (uma <div class="carousel-wrapper"> abriu acima, então só precisa de um </div>).
+            -->
             </div>
 
             </div>
@@ -211,6 +280,10 @@
 
       <!-- ===================== DEPOIMENTOS ===================== -->
       <section id="depoimento" class="depoimento">
+        <!--
+          Cada artigo é um depoimento. A classe .depoimento (.card) controla layout, animação, foto, etc.
+          Você aplicou .gradient ao parágrafo para efeito visual.
+        -->
         <article class="card">
           <img src="img/user-1.jpg" alt="Carlos" />
           <h3>Carlos</h3>
@@ -232,21 +305,20 @@
         </article>
 
         <article class="card">
-          <img src="img/usuario1.jpg" alt="Pedro" />
+          <img src="img/user-1.jpg" alt="Pedro" />
           <h3>Pedro</h3>
           <p><span class="gradient">A Machado de Assis não é apenas um lugar para estudar...</span></p>
           <div class="stars">★★★★★</div>
         </article>
       </section>
 
-      <!-- ===================== CADASTRAR & LISTAR  LIVROS EQUPAMENTO===================== -->
-
+      <!-- ===================== CADASTRO & LISTA (LIVROS E EQUIPAMENTOS) ===================== -->
       <section id="cadastro-lista" class="cadastro-lista">
-        <!-- ===================== CADASTRAR ITENS (ESQUERDA) ===================== -->
+        <!-- FORMULÁRIO (LADO ESQUERDO) -->
         <div class="form-section">
           <h2> Cadastrar Itens</h2>
 
-          <!-- Seleção do tipo -->
+          <!-- seleção do tipo: troca entre formulario de livro e equipamento -->
           <div class="tipo-escolha">
             <label
               ><input type="radio" name="tipoItem" value="livro" checked />
@@ -258,7 +330,7 @@
             >
           </div>
 
-          <!-- FORM LIVRO -->
+          <!-- FORMULÁRIO LIVRO -->
           <form id="formLivro" class="form-box">
             <h3>Cadastrar Livro</h3>
 
@@ -275,7 +347,7 @@
             <button type="submit">Cadastrar Livro</button>
           </form>
 
-          <!-- FORM EQUIPAMENTO -->
+          <!-- FORMULÁRIO EQUIPAMENTO -->
           <form id="formEquip" class="form-box" style="display: none">
             <h3>Cadastrar Equipamento</h3>
 
@@ -292,16 +364,16 @@
           </form>
         </div>
 
-        <!-- ===================== LISTA DE ITENS (DIREITA) ===================== -->
+        <!-- LISTA (LADO DIREITO) -->
         <section class="lista-itens">
           <h2> Itens Cadastrados</h2>
           <div id="listaContainer" class="lista-container"></div>
         </section>
       </section>
 
-      <!-- ============= CADASTRAR USUÁRIO + LISTA LADO A LADO ============= -->
+      <!-- ===================== CADASTRAR USUÁRIO + LISTA LADO A LADO ===================== -->
       <section id="cadastroUsuario" class="cadastro-lista">
-        <!-- ===== CADASTRAR USUÁRIO ===== -->
+        <!-- FORMULÁRIO USUÁRIO -->
         <div class="form-section">
           <h2> Cadastrar Usuario</h2>
 
@@ -329,46 +401,44 @@
           </form>
         </div>
 
-        <!-- ===== LISTA DE USUÁRIOS ===== -->
+        <!-- LISTA DE USUÁRIOS -->
         <section class="lista-itens">
           <h2> <span>Usuários Cadastrados</span></h2>
           <div id="listaUsuarios" class="lista-container"></div>
         </section>
       </section>
 
-      <!-- ============ motivação ================= -->
-  <section id="agradecimento" class="creditos-section">
-  <div class="creditos-container">
-   
+      <!-- ============ AGRADECIMENTO (RODAGEM DE CRÉDITOS) ============ -->
+      <section id="agradecimento" class="creditos-section">
+        <div class="creditos-container">
+          <div class="creditos-roll">
+            <p>Desenvolvido por:</p>
+            <h3>Amanda Savoy</h3>
+            <h3>Camilly Vitória</h3>
+            <h3>Egmar Afonso</h3>
 
-    <div class="creditos-roll">
-      <p>Desenvolvido por:</p>
-      <h3>Amanda Savoy</h3>
-      <h3>Camilly Vitória</h3>
-      <h3>Egmar Afonso</h3>
+            <br /><br />
 
-      <br><br>
-
-      <h2> <span class="gradient">Agradecimentos especiais aos professores:</span></h2>
-      <h3>Prof. Eduardo Nascimento</h3>
-      <h3>Prof. Fabiana Commandini</h3>
-      <h3>Prof. Wesley Pecoraro</h3>
-      <br><br>
-      <h2> <span class="gradient">Obrigado por fazer parte dessa jornada!</span></h2>
-    </div>
-  </div>
-</section>
-
-
-
-
+            <h2> <span class="gradient">Agradecimentos especiais aos professores:</span></h2>
+            <h3>Prof. Eduardo Nascimento</h3>
+            <h3>Prof. Fabiana Commandini</h3>
+            <h3>Prof. Wesley Pecoraro</h3>
+            <br /><br />
+            <h2> <span class="gradient">Obrigado por fazer parte dessa jornada!</span></h2>
+          </div>
+        </div>
+      </section>
 
     </div>
 
+    <!-- Scripts -->
+    <!-- AOS init -->
     <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
     <script>
       AOS.init();
     </script>
+
+    <!-- Arquivo principal de lógica (carrossel, forms, localStorage, etc.) -->
     <script src="main.js"></script>
   </body>
 </html>

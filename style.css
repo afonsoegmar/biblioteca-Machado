@@ -1,12 +1,15 @@
 /* ========================== */
 /*      ESTILO GERAL         */
 /* ========================== */
+
+/* Remove barras de rolagem horizontais e evita vazamentos para os lados */
 html,
 body {
   overflow-x: hidden;
   width: 100%;
 }
 
+/* Configuração geral do body */
 body {
   margin: 0;
   padding: 0;
@@ -14,18 +17,21 @@ body {
   color: lightgray;
 }
 
+/* Classe usada como página padrão (abaixo do header fixo) */
 .page {
-  margin-top: 70px; /* altura do header fixo */
-  min-height: calc(100vh - 70px);
+  margin-top: 70px; /* compensa o header fixo */
+  min-height: calc(100vh - 70px); /* altura mínima visível */
   padding-top: 20px;
 }
 
+/* Container principal — mantém o fundo */
 .container {
   position: relative;
   width: 100%;
   min-height: 100vh;
 }
 
+/* Vídeo de fundo ocupando a tela inteira */
 .back-vid {
   position: fixed;
   top: 0;
@@ -33,44 +39,52 @@ body {
   width: 100vw;
   height: 100vh;
   object-fit: cover;
-  z-index: -1;
+  z-index: -1; /* atrás de tudo */
 }
 
+/* Camada transparente sobre o vídeo */
 .cover {
   position: fixed;
-  inset: 0 0 0 0;
+  inset: 0 0 0 0; /* cobre tudo */
   background: #526bd82d;
 }
 
-header {
-  position: fixed; /* FIXA NO TOPO */
-  top: 0; /* ENCAIXA NO TOPO */
-  left: 0;
-  width: 100%; /* LARGURA TOTAL */
-  z-index: 999;
+/* ========================== */
+/* HEADER FIXO NO TOPO */
+/* ========================== */
 
+header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 999; /* fica por cima de tudo */
   display: flex;
   align-items: center;
   justify-content: space-between;
-
   padding: 0 30px;
   height: 70px;
 
-  background-color: rgba(255, 255, 255, 0.121);
-  backdrop-filter: blur(5px);
+  background-color: rgba(255, 255, 255, 0.121); /* transparente */
+  backdrop-filter: blur(5px); /* efeito vidro */
   box-shadow: 0 0 15px #72a1de98;
 }
 
+/* Área esquerda do header (logo + texto) */
 .left {
   display: flex;
   align-items: center;
 }
+
 .left img {
   width: 40px;
   margin: 0 15px;
 }
 
+/* ========================== */
 /* MENU */
+/* ========================== */
+
 header ul {
   display: flex;
   justify-content: space-between;
@@ -81,9 +95,11 @@ header ul {
   backdrop-filter: blur(10px);
   box-shadow: 0 0 10px #72a1de63;
 }
+
 header ul li {
   list-style: none;
 }
+
 header ul a {
   text-decoration: none;
   color: white;
@@ -91,15 +107,20 @@ header ul a {
   transition: 0.3s;
   margin: 0 10px;
 }
+
 header ul a:hover {
   text-shadow: 0 0 15px black;
 }
 
-/* ICONES */
+/* ========================== */
+/* ICONES DO HEADER */
+/* ========================== */
+
 .box-icons {
   display: flex;
   gap: 40px;
 }
+
 .box-icons p {
   display: flex;
   align-items: center;
@@ -112,13 +133,17 @@ header ul a:hover {
   cursor: pointer;
   transition: 0.5s;
 }
+
 .box-icons p:hover {
   background-color: #72a1de;
   color: black;
   box-shadow: 0 0 15px #72a1de;
 }
 
-/* BURACO NEGRO */
+/* ========================== */
+/* BURACO NEGRO DO FUNDO */
+/* ========================== */
+
 .blackhole-box {
   position: absolute;
   top: 0;
@@ -126,15 +151,16 @@ header ul a:hover {
   display: flex;
   justify-content: center;
   z-index: -1;
-  mix-blend-mode: lighten;
+  mix-blend-mode: lighten; /* mistura de cores */
 }
+
 .blackhole-box video {
   width: 100%;
-  margin-top: -23.5%;
+  margin-top: -23.5%; /* sobe o vídeo */
 }
 
 /* ========================== */
-/*         HOME               */
+/* HOME SECTION */
 /* ========================== */
 
 .home {
@@ -145,13 +171,15 @@ header ul a:hover {
   align-items: center;
   justify-content: space-between;
   padding-top: 80px;
-  border: 3px solid red;
   margin-bottom: 40px;
 }
+
 .home-info {
   position: absolute;
   left: 5%;
 }
+
+/* Caixa azul do texto */
 .home-info div {
   color: #72a1de;
   padding: 8px 5px;
@@ -161,6 +189,8 @@ header ul a:hover {
   background-color: #2200493d;
   box-shadow: 0 0 5px #72a1de84;
 }
+
+/* Título principal */
 .home-info h1 {
   font-size: 60px;
   max-width: 600px;
@@ -169,12 +199,16 @@ header ul a:hover {
   margin-top: 40px;
   margin-bottom: 30px;
 }
+
+/* Parágrafo */
 .home-info p {
   max-width: 550px;
   line-height: 25px;
   margin-bottom: 40px;
   font-size: 20px;
 }
+
+/* Botão da home */
 .home-info button {
   color: white;
   padding: 15px 35px;
@@ -185,10 +219,12 @@ header ul a:hover {
   cursor: pointer;
   transition: 0.3s;
 }
+
 .home-info button:hover {
   box-shadow: 0 0 15px #72a1de81;
 }
 
+/* Efeito degradê de arco-íris animado */
 .gradient {
   background: linear-gradient(
     to right,
@@ -207,6 +243,7 @@ header ul a:hover {
   animation: animate-gradient 2.5s linear infinite;
 }
 
+/* Astronauta flutuando */
 .astronaut {
   position: absolute;
   right: 5%;
@@ -215,27 +252,32 @@ header ul a:hover {
 }
 
 /* ========================== */
-/*        DESTAQUE            */
+/* DESTAQUE */
 /* ========================== */
 
 .destaque-container {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 20px 80px; /* altura maior */
-  min-height: 750px; /* deixa mais imponente */
+  padding: 20px 80px;
+  min-height: 750px;
 }
 
+/* Texto */
 .destaque-text {
   max-width: 600px;
 }
+
 .destaque-text h1 {
   font-size: 40px;
 }
+
 .destaque-text p {
   font-size: 18px;
   line-height: 25px;
 }
+
+/* Botão destaque */
 .btn-destaque {
   margin-top: 20px;
   padding: 12px 25px;
@@ -246,40 +288,44 @@ header ul a:hover {
   cursor: pointer;
   transition: 0.3s;
 }
+
 .btn-destaque:hover {
   background: #72a1de;
   color: black;
 }
 
+/* Imagem */
 .destaque-img img {
   width: 350px;
   border-radius: 15px;
   box-shadow: 0 0 20px #72a1de9a;
 }
+
 /* ========================= */
-/*      CARROSSEL 3D         */
+/* CARROSSEL 3D (Livros) */
 /* ========================= */
-/* ===================== LIVROS CARROSSEL 3D ===================== */
 
 #livros {
-  margin-top: 200px; /* desce para não encostar no header */
-  height: 90vh; /* aumenta a altura */
+  margin-top: 200px;
+  height: 90vh;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
 }
 
+/* Envolve o carrossel */
 .carousel-wrapper {
   position: relative;
   width: 100%;
-  height: 90vh; /* deixa bem grande */
+  height: 90vh;
   display: flex;
   justify-content: center;
   align-items: center;
-  perspective: 1200px;
+  perspective: 1200px; /* profundidade do 3D */
 }
 
+/* Área rotativa */
 .carousel3d {
   width: 300px;
   height: 400px;
@@ -288,6 +334,7 @@ header ul a:hover {
   transition: transform 1s;
 }
 
+/* Imagens do carrossel */
 .carousel3d img {
   position: absolute;
   width: 300px;
@@ -297,7 +344,7 @@ header ul a:hover {
   box-shadow: 0 0 20px #72a1de70;
 }
 
-/* Botões Laterais */
+/* Botões laterais */
 .prev,
 .next {
   position: absolute;
@@ -321,17 +368,15 @@ header ul a:hover {
 
 .prev {
   left: 40px;
-} /* mais nas laterais */
+}
+
 .next {
   right: 40px;
 }
 
 /* ========================== */
-/*CARROSSEL DE EQUIPAMENTOS   */
+/* CARROSSEL DE EQUIPAMENTOS */
 /* ========================== */
-/* ========================================= */
-/*              CARROSSEL DE EQUIPAMENTOS    */
-/* ========================================= */
 
 .equipamentos-carrossel {
   width: 100%;
@@ -347,22 +392,20 @@ header ul a:hover {
   margin-bottom: 40px;
 }
 
-/* ÁREA DO CARROSSEL */
+/* Wrapper do carrossel horizontal */
 .carousel-wrapper {
   position: relative;
   width: 100%;
   max-width: 1300px;
   margin: auto;
-
-  height: 550px; /* ⭐ AQUI AUMENTA A ALTURA */
+  height: 550px; /* altura aumentada */
   display: flex;
   align-items: center;
   overflow: hidden;
-
   padding: 20px 0;
 }
 
-/* TRACK (faixa que desliza) */
+/* Faixa que desliza */
 .carrossel-track {
   display: flex;
   gap: 25px;
@@ -370,7 +413,7 @@ header ul a:hover {
   height: 450px;
 }
 
-/* CADA CARD */
+/* Item do carrossel */
 .equip-card {
   min-width: 350px;
   max-width: 350px;
@@ -400,7 +443,7 @@ header ul a:hover {
   opacity: 0.8;
 }
 
-/* BOTÕES DE NAVEGAÇÃO */
+/* Botões de navegação */
 .btn-nav {
   position: absolute;
   top: 50%;
@@ -429,31 +472,28 @@ header ul a:hover {
 }
 
 /* ========================== */
-/*        DEPOIMENTOS         */
+/* DEPOIMENTOS */
 /* ========================== */
 
 .depoimento {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 30px;
-
   height: calc(100vh - 70px);
   margin-top: 70px;
   padding: 100px 60px;
 }
 
-/* CARD */
+/* Card dos depoimentos */
 .depoimento .card {
   background-color: rgba(0, 0, 84, 0.35);
   backdrop-filter: blur(8px);
   border-radius: 18px;
   padding: 35px 25px;
-
   box-shadow: 0 0 12px #72a1de63;
   text-align: center;
   transition: 0.35s ease;
 
-  /* DISTRIBUIR CONTEÚDO NO CARD */
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -461,27 +501,29 @@ header ul a:hover {
 
   height: 70vh;
 
-  /* ANIMAÇÃO */
   opacity: 0;
   transform: translateY(30px);
   animation: aparecer 0.8s ease forwards;
 }
 
-/* Delay incremental (efeito cascata) */
+/* Delay de animação */
 .depoimento .card:nth-child(1) {
   animation-delay: 0.1s;
 }
+
 .depoimento .card:nth-child(2) {
   animation-delay: 0.25s;
 }
+
 .depoimento .card:nth-child(3) {
   animation-delay: 0.4s;
 }
+
 .depoimento .card:nth-child(4) {
   animation-delay: 0.55s;
 }
 
-/* ANIMAÇÃO KEYFRAMES */
+/* Keyframes depoimentos */
 @keyframes aparecer {
   to {
     opacity: 1;
@@ -489,32 +531,31 @@ header ul a:hover {
   }
 }
 
-/* HOVER */
+/* Hover dos cards */
 .depoimento .card:hover {
   transform: translateY(-8px) scale(1.03);
   box-shadow: 0 0 25px #72a1de;
 }
 
-/* FOTO MAIOR */
+/* Foto maior */
 .depoimento .card img {
   width: 150px;
   height: 150px;
   border-radius: 50%;
   object-fit: cover;
-
   margin-bottom: 20px;
   border: 3px solid #72a1de;
   box-shadow: 0 0 12px #72a1de80;
 }
 
-/* TÍTULO */
+/* Nome */
 .depoimento .card h3 {
   margin: 10px 0;
   font-size: 24px;
   color: #fff;
 }
 
-/* TEXTO */
+/* Texto */
 .depoimento .card p {
   font-size: 16px;
   line-height: 22px;
@@ -522,7 +563,7 @@ header ul a:hover {
   padding: 0 10px;
 }
 
-/* ESTRELAS */
+/* Estrelas */
 .stars {
   font-size: 24px;
   color: gold;
@@ -530,20 +571,19 @@ header ul a:hover {
 }
 
 /* ========================== */
-/*CADASTRAR livros e equipamentos */
+/* CADASTRO DE LIVROS E EQUIPAMENTOS */
 /* ========================== */
 
-/* ===== CONTAINER PRINCIPAL LADO A LADO ===== */
+/* Layout lado a lado */
 .cadastro-lista {
   display: flex;
   gap: 40px;
   padding: 80px 40px;
   height: calc(95vh - 90px);
-  margin-top: var(--header-height, 110px); /* depende da altura do seu header */
-  border: 3px solid red;
+  margin-top: var(--header-height, 110px);
 }
 
-/* ===== FORMULÁRIO (ESQUERDA) ===== */
+/* Sessão do formulário */
 .form-section {
   flex: 1;
   background: rgba(187, 187, 192, 0.25);
@@ -568,7 +608,7 @@ header ul a:hover {
   margin-bottom: 20px;
 }
 
-/* ===== FORM BOX ===== */
+/* Caixa dos inputs */
 .form-box {
   display: flex;
   flex-direction: column;
@@ -580,6 +620,7 @@ header ul a:hover {
   animation: fadeIn 0.4s ease;
 }
 
+/* Label de upload */
 .file-label {
   font-size: 14px;
   gap: 35px;
@@ -594,6 +635,7 @@ header ul a:hover {
   color: white;
 }
 
+/* Botões do form */
 .form-box button {
   padding: 12px;
   border-radius: 10px;
@@ -609,7 +651,7 @@ header ul a:hover {
   color: black;
 }
 
-/* ===== LISTA DE ITENS (DIREITA) ===== */
+/* Container da lista */
 .lista-itens {
   flex: 1;
   background: rgba(0, 0, 80, 0.25);
@@ -626,13 +668,14 @@ header ul a:hover {
   margin-bottom: 20px;
 }
 
-/* ===== CARD DOS ITENS ===== */
+/* Grid responsivo dos itens */
 .lista-container {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
   gap: 15px;
 }
 
+/* Card de item */
 .item-card {
   background: rgba(0, 0, 120, 0.3);
   padding: 12px;
@@ -675,7 +718,7 @@ header ul a:hover {
   background: #ff1a1a;
 }
 
-/* ===== ANIMAÇÕES ===== */
+/* Animação fade-in */
 @keyframes fadeIn {
   from {
     opacity: 0;
@@ -687,6 +730,7 @@ header ul a:hover {
   }
 }
 
+/* Animação fade in para cima */
 @keyframes fadeInUp {
   from {
     opacity: 0;
@@ -699,17 +743,17 @@ header ul a:hover {
 }
 
 /* ========================== */
-/*    AGRADECIMENTO  */
+/* SEÇÃO FINAL DE AGRADECIMENTO */
 /* ========================== */
 
 .creditos-section {
-  height: 100vh;
+  height: 100vh; /* tela cheia */
   display: flex;
   justify-content: center;
   align-items: center;
   padding: 40px;
   position: relative;
-  overflow: hidden; /* Faz o texto desaparecer nos limites */
+  overflow: hidden; /* texto some ao sair da tela */
 }
 
 .creditos-container {
@@ -723,12 +767,13 @@ header ul a:hover {
   margin-bottom: 30px;
 }
 
-/* Animação do texto subindo */
+/* Texto rolando como créditos de filme */
 .creditos-roll {
   font-size: 1.3rem;
   animation: roll 20s linear infinite;
 }
 
+/* Animação do texto vertical */
 @keyframes roll {
   0% {
     transform: translateY(100%);
