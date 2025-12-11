@@ -1,0 +1,216 @@
+/* ======================================= */
+/*          RESPONSIVIDADE GERAL           */
+/* ======================================= */
+
+/* ----- Telas até 1200px ----- */
+@media (max-width: 1200px) {
+  header ul {
+    width: 60%;
+  }
+
+  .destaque-container {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .destaque-img img {
+    width: 280px;
+  }
+
+  .carousel-wrapper {
+    height: 500px;
+  }
+}
+
+/* ----- Telas até 992px ----- */
+@media (max-width: 992px) {
+
+  /* HEADER */
+  header {
+    padding: 0 15px;
+  }
+
+  header ul {
+    width: 70%;
+  }
+
+  header ul a {
+    font-size: 14px;
+  }
+
+  .box-icons {
+    gap: 20px;
+  }
+
+  /* HOME */
+  .home {
+    flex-direction: column;
+    height: auto;
+  }
+
+  .home-info {
+    position: relative;
+    left: 0;
+    text-align: center;
+    padding: 20px;
+  }
+
+  .home-info h1 {
+    font-size: 40px;
+    line-height: 45px;
+  }
+
+  .astronaut {
+    position: relative;
+    margin-top: 40px;
+    width: 60%;
+    height: auto;
+  }
+
+  /* DESTAQUE */
+  .destaque-container {
+    padding: 20px 40px;
+  }
+
+  /* CARROSSEL DE EQUIPAMENTOS */
+  .equipamentos-carrossel {
+    padding: 70px 20px;
+  }
+
+  .carousel-wrapper {
+    height: 470px;
+  }
+
+  /* DEPOIMENTOS */
+  .depoimento {
+    grid-template-columns: repeat(2, 1fr);
+    height: auto;
+  }
+
+  .depoimento .card {
+    height: auto;
+  }
+
+  /* CADASTRO */
+  .cadastro-lista {
+    flex-direction: column;
+    height: auto;
+  }
+
+  .form-section,
+  .lista-itens {
+    max-height: none;
+  }
+}
+
+/* ----- Telas até 768px ----- */
+@media (max-width: 768px) {
+
+  /* HEADER se transforma em menu compacto */
+  header {
+    padding: 0 10px;
+  }
+
+  header ul {
+    display: none; /* some no mobile */
+  }
+
+  /* Criar botão hambúrguer */
+  .menu-btn {
+    display: block;
+    font-size: 28px;
+    cursor: pointer;
+  }
+
+  /* Ícones ficam menores */
+  .box-icons p {
+    width: 28px;
+    height: 28px;
+    font-size: 17px;
+  }
+
+  /* HOME */
+  .home-info h1 {
+    font-size: 32px;
+  }
+
+  .home-info p {
+    font-size: 16px;
+  }
+
+  /* CARROSSEL LIVROS */
+  #livros {
+    height: auto;
+    margin-top: 120px;
+  }
+
+  .carousel-wrapper {
+    height: 430px;
+  }
+
+  .carousel3d {
+    width: 230px;
+    height: 320px;
+  }
+
+  .carousel3d img {
+    width: 230px;
+    height: 320px;
+  }
+
+  /* DEPOIMENTOS */
+  .depoimento {
+    grid-template-columns: 1fr;
+  }
+
+  /* CREDITOS */
+  .creditos-container {
+    width: 90%;
+  }
+
+  .creditos-roll {
+    font-size: 1.1rem;
+  }
+}
+
+/* ----- Telas até 480px ----- */
+@media (max-width: 480px) {
+
+  /* HEADER */
+  .left img {
+    width: 28px;
+    margin-right: 8px;
+  }
+
+  .left h1 {
+    font-size: 18px;
+  }
+
+  .box-icons {
+    gap: 10px;
+  }
+
+  /* HOME */
+  .home-info h1 {
+    font-size: 28px;
+  }
+
+  .home-info div {
+    width: 180px;
+  }
+
+  /* CARROSSEL EQUIPAMENTOS */
+  .equip-card {
+    min-width: 270px;
+    max-width: 270px;
+  }
+
+  .carousel-wrapper {
+    height: 420px;
+  }
+
+  /* CREDITOS */
+  .creditos-roll {
+    font-size: 1rem;
+  }
+}
